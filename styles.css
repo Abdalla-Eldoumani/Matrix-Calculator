@@ -7,8 +7,9 @@ body {
     position: fixed;
     top: 0;
     left: 0;
+    box-sizing: border-box;
     height: 100%;
-    width: 200px;
+    width: 240px;
     background-color: #2F4050;
     padding: 20px;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
@@ -53,7 +54,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin-left: 220px;
+    margin-left: 260px;
     transition: margin-left 0.3s ease;
 }
 
