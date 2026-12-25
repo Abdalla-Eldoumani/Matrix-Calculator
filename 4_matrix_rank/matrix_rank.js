@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const cols = matrix[0].length;
         // Anything smaller is rounding error, going by the biggest number in the matrix
         const tiny = 1e-10 * Math.max(...matrix.flat().map(Math.abs));
+        if (Number.isNaN(tiny)) return NaN; // a cell was left blank
         let rank = 0;
 
         for (let col = 0; col < cols && rank < rows; col++) {
