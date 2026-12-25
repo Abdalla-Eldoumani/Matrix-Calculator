@@ -18,6 +18,7 @@ assert.equal(rankOfMatrix([[0, 1], [0, 2], [1, 0]]), 2);
 assert.equal(rankOfMatrix([[1, 2, 0], [2, 4, 1]]), 2);
 assert.equal(rankOfMatrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), 2);
 assert.equal(rankOfMatrix([[1e-9, 0], [0, 1e-9]]), 2);
+assert.ok(Number.isNaN(rankOfMatrix([[1, 2], [3, parseFloat('')]])));
 
 const { gaussJordan } = load('1_Gauss_Jordan_Elimintaion/Gaussien_elimination.js');
 // x + y = 5 and x - y = 1
