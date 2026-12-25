@@ -152,6 +152,15 @@ button:hover {
     border: 1px solid black;
 }
 
+footer {
+    margin: 0 20px 20px 260px;
+    text-align: center;
+}
+
+footer a {
+    color: #fff;
+}
+
 /* Media Queries for Responsiveness */
 @media screen and (max-width: 768px) {
 
@@ -167,6 +176,10 @@ button:hover {
     .main-content {
         margin: 20px 0;
         padding: 10px;
+    }
+
+    footer {
+        margin: 0 0 20px;
     }
 
     /* Adjusting matrix elements for better spacing */
