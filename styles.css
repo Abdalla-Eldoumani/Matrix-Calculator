@@ -109,8 +109,15 @@ button:hover {
     box-shadow: 0 12px 15px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: safe center;
     justify-content: center;
+}
+
+/* A matrix too wide for the screen scrolls by itself */
+#matrix-form, #matrix-formA, #matrix-formB, #input-matrix, #result {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 #matrix-formA {
