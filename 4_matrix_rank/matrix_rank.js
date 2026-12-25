@@ -43,30 +43,34 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function rankOfMatrix(matrix) {
-        const size = Math.min(matrix.length, matrix[0].length);
+        const rows = matrix.length;
+        const cols = matrix[0].length;
+        // Anything smaller is rounding error, going by the biggest number in the matrix
+        const tiny = 1e-10 * Math.max(...matrix.flat().map(Math.abs));
         let rank = 0;
 
-        for (let r = 0; r < size; r++) {
-            let pivot = matrix[r][r];
-            let pivotRow = r;
+        for (let col = 0; col < cols && rank < rows; col++) {
+            let pivot = matrix[rank][col];
+            let pivotRow = rank;
 
-            for (let i = r + 1; i < size; i++) {
-                if (Math.abs(matrix[i][r]) > Math.abs(pivot)) {
-                    pivot = matrix[i][r];
+            for (let i = rank + 1; i < rows; i++) {
+                if (Math.abs(matrix[i][col]) > Math.abs(pivot)) {
+                    pivot = matrix[i][col];
                     pivotRow = i;
                 }
             }
 
-            if (Math.abs(pivot) < 1e-8) {
+            // Nothing to divide by, so this row tries the next column
+            if (Math.abs(pivot) <= tiny) {
                 continue;
             }
 
-            [matrix[r], matrix[pivotRow]] = [matrix[pivotRow], matrix[r]];
+            [matrix[rank], matrix[pivotRow]] = [matrix[pivotRow], matrix[rank]];
 
-            for (let i = r + 1; i < size; i++) {
-                const factor = matrix[i][r] / pivot;
-                for (let j = r; j < size; j++) {
-                    matrix[i][j] -= factor * matrix[r][j];
+            for (let i = rank + 1; i < rows; i++) {
+                const factor = matrix[i][col] / pivot;
+                for (let j = col; j < cols; j++) {
+                    matrix[i][j] -= factor * matrix[rank][j];
                 }
             }
 
@@ -79,4 +83,5 @@ document.addEventListener('DOMContentLoaded', function () {
     // Assign the createMatrixInputs and calculateMatrixRank functions to the global scope
     window.createMatrixInputs = createMatrixInputs;
     window.calculateMatrixRank = calculateMatrixRank;
+    window.rankOfMatrix = rankOfMatrix; // for test.js
 });
