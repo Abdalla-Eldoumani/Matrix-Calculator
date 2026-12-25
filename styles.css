@@ -3,7 +3,7 @@ html {
 }
 
 body {
-    background: linear-gradient(135deg, #72edf2 10%, #5151e5 100%);
+    background: linear-gradient(135deg, #0f7285 10%, #5151e5 100%);
     color: #fff;
 }
 
@@ -81,7 +81,7 @@ h2, h3 {
 
 button {
     border-radius: 12px;
-    background-color: #4CAF50;
+    background-color: #2e7d32;
     color: white;
     border: none;
     padding: 15px 32px;
@@ -96,7 +96,7 @@ button {
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: #256628;
     color: white;
     box-shadow: 0 12px 16px 0 rgba(0,255,0,0.24), 0 17px 50px 0 rgba(0,255,0,0.19);
 }
@@ -114,13 +114,13 @@ button:hover {
 }
 
 #matrix-formA {
-    background-color: #918c8c;
+    background-color: #6b6666;
     padding: 20px;
     margin-bottom: 20px;
 }
 
 #matrix-formB {
-    background-color: #8d8888;
+    background-color: #6b6666;
     padding: 20px;
     margin-bottom: 20px;
 }
